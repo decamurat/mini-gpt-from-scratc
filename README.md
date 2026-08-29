@@ -1,44 +1,44 @@
 # MiniGPT
 
-Transformer'ın temel parçalarını daha iyi anlamak için PyTorch ile yazdığım küçük
-bir character-level dil modeli. Attention katmanları hazır Transformer sınıfları
-kullanılmadan, doğrudan tensor işlemleriyle oluşturuldu.
+A small character-level language model I built with PyTorch to better understand
+the main parts of a Transformer. The attention layers are implemented directly
+with tensor operations instead of PyTorch's built-in Transformer classes.
 
-## Kurulum
+## Setup
 
-Python 3.10+ yeterli.
+Python 3.10 or newer is recommended.
 
 ```bash
 python -m venv .venv
 pip install -r requirements.txt
 ```
 
-## Eğitim
+## Training
 
-Proje ana klasöründe çalıştırın:
+Run the following command from the project root:
 
 ```bash
 python src/training.py
 ```
 
-Kod eğitim metnini `data/train.txt` dosyasından okur. İşlem bittiğinde ağırlıklar
-`checkpoints/model.pt` içine kaydedilir.
+The training script reads the text from `data/train.txt`. When training is
+finished, the model weights are saved to `checkpoints/model.pt`.
 
-## Metin üretimi
+## Text generation
 
 ```bash
 python src/generate.py
 ```
 
-Prompt, temperature ve top-p gibi ayarlar `src/generate.py` dosyasının başında.
-Bu script yeniden eğitim yapmadan kayıtlı modeli yükler.
+The prompt, temperature, and top-p settings can be changed at the top of
+`src/generate.py`. This script loads the saved model without training it again.
 
-## Dosya yapısı
+## Project structure
 
-- `src/config.py`: ortak hiperparametreler ve proje yolları
-- `src/tokenizer.py`: character-level encode/decode işlemleri
-- `src/dataset.py`: veri yükleme, train/test ayrımı ve batch üretimi
-- `src/attention.py`: attention ve Transformer blokları
-- `src/model.py`: MiniGPT mimarisi ve autoregressive üretim metodu
-- `src/training.py`: eğitim, değerlendirme ve checkpoint kaydetme
-- `src/generate.py`: checkpoint yükleyerek metin üretme
+- `src/config.py`: shared hyperparameters and project paths
+- `src/tokenizer.py`: character-level encoding and decoding
+- `src/dataset.py`: data loading, train/test split, and batch creation
+- `src/attention.py`: attention layers and Transformer blocks
+- `src/model.py`: MiniGPT architecture and autoregressive generation
+- `src/training.py`: training, evaluation, and checkpoint saving
+- `src/generate.py`: text generation from a saved checkpoint
