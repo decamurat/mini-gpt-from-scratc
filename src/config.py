@@ -1,0 +1,18 @@
+from pathlib import Path
+
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+DATA_PATH = PROJECT_ROOT / "data" / "train.txt"
+CHECKPOINT_DIR = PROJECT_ROOT / "checkpoints"
+CHECKPOINT_PATH = CHECKPOINT_DIR / "model.pt"
+
+D_MODEL = 64
+NUM_HEADS = 4
+N_LAYERS = 4
+BLOCK_SIZE = 128
+BATCH_SIZE = 4
+
+LEARNING_RATE = 3e-4
+TRAIN_STEPS = 5000
+LOG_INTERVAL = 100
+EVALUATION_BATCHES = 50

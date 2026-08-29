@@ -1,0 +1,117 @@
+Yapay zeka, bilgisayar sistemlerinin öğrenme, tahmin yapma ve karar verme gibi görevleri gerçekleştirmesini sağlayan yöntemlerin genel adıdır. Günümüzde yapay zeka sistemleri metin işleme, görüntü tanıma, konuşma analizi, robotik, öneri sistemleri ve bilimsel araştırmalar gibi birçok alanda kullanılmaktadır. Bu sistemlerin temelinde verilerden örüntüler öğrenen matematiksel modeller bulunur.
+
+Makine öğrenmesi, yapay zekanın önemli alanlarından biridir. Geleneksel programlamada geliştirici bir problemi çözmek için kuralları açık şekilde tanımlar. Makine öğrenmesinde ise model, verilen örneklerden belirli ilişkileri öğrenmeye çalışır. Eğitim verisinin kalitesi, miktarı ve çeşitliliği modelin başarısını doğrudan etkileyebilir.
+
+Derin öğrenme, çok katmanlı yapay sinir ağlarını kullanan makine öğrenmesi yöntemlerini kapsar. Sinir ağları giriş verilerini çeşitli matematiksel dönüşümlerden geçirerek anlamlı temsiller oluşturabilir. Eğitim sırasında modelin yaptığı tahmin ile gerçek cevap arasındaki hata hesaplanır. Bu hata geriye yayılım algoritması kullanılarak model parametrelerinin güncellenmesinde kullanılır.
+
+Bir yapay sinir ağındaki öğrenilebilir değerlere parametre denir. Ağırlıklar ve bias değerleri bunlara örnek olarak verilebilir. Eğitim başlangıcında bu parametreler genellikle uygun yöntemlerle başlatılır. Model verileri işledikçe loss fonksiyonu hesaplanır ve gradient değerleri elde edilir. Optimizer bu gradient değerlerini kullanarak parametreleri günceller.
+
+PyTorch, derin öğrenme modelleri geliştirmek için kullanılan popüler bir Python kütüphanesidir. Tensor yapıları üzerinde hızlı matematiksel işlemler gerçekleştirmeyi sağlar. Otomatik türev sistemi sayesinde karmaşık sinir ağlarının gradient hesapları kolaylıkla gerçekleştirilebilir. Geliştiriciler kendi modellerini nn.Module sınıfından türeterek modüler yapılar oluşturabilir.
+
+Tensor, çok boyutlu sayısal veri yapısıdır. Tek bir sayı sıfır boyutlu tensor olarak düşünülebilir. Bir sayı dizisi bir boyutlu tensor, bir matris iki boyutlu tensor olarak ifade edilebilir. Derin öğrenme modellerinde batch, sequence ve feature gibi farklı boyutlar sıklıkla tensor shape içerisinde temsil edilir.
+
+Doğal dil işleme, bilgisayarların insan dilini analiz etmesini ve üretmesini amaçlayan bir yapay zeka alanıdır. Metin sınıflandırma, duygu analizi, makine çevirisi, soru cevaplama ve metin üretimi doğal dil işlemenin önemli problemleri arasındadır. Modern doğal dil işleme sistemlerinin büyük bölümünde Transformer tabanlı mimariler kullanılmaktadır.
+
+Transformer mimarisi attention mekanizmasını temel alır. Attention, modelin bir sequence içerisindeki farklı tokenlar arasındaki ilişkileri öğrenmesini sağlar. Bir token başka bir token ile güçlü bir ilişkiye sahip olabilirken farklı bir token ile daha zayıf bir ilişkiye sahip olabilir. Model bu ilişkileri eğitim sırasında öğrenir.
+
+Bir metin doğrudan sinir ağına verilemez. Öncelikle token adı verilen parçalara ayrılması gerekir. Token bir karakter, kelime, kelime parçası veya başka bir metinsel birim olabilir. Eğitim amacıyla geliştirilen küçük modellerde karakter seviyesinde tokenization kullanmak sistemi anlamayı kolaylaştırabilir.
+
+Karakter seviyesinde tokenization kullanıldığında metindeki her benzersiz karakter vocabulary içerisinde bir token olarak tutulur. Örneğin a, b ve c karakterleri farklı token kimliklerine sahip olabilir. Noktalama işaretleri, boşluklar ve Türkçeye özgü karakterler de vocabulary içerisinde yer alabilir.
+
+Vocabulary, modelin tanıdığı tokenların kümesidir. Her token benzersiz bir integer kimliği ile eşleştirilir. Metni token kimliklerine dönüştürme işlemine encoding, token kimliklerini tekrar metne dönüştürme işlemine decoding denilebilir. Bu iki işlem bir dil modelinin veri hazırlama sürecinin temel parçalarıdır.
+
+Token kimlikleri modele verilmeden önce embedding vektörlerine dönüştürülür. Token embedding katmanı her token için öğrenilebilir bir vektör tutar. Vocabulary büyüklüğü V ve model boyutu C olduğunda embedding matrisi V çarpı C boyutuna sahip olur. Eğitim ilerledikçe tokenların embedding vektörleri modelin öğrendiği özelliklere göre değişir.
+
+Transformer mimarisinde yalnızca tokenların kimliğini bilmek yeterli değildir. Model tokenların sequence içerisindeki konumlarını da bilmelidir. Bu nedenle positional information kullanılır. Öğrenilebilir positional embedding yaklaşımında her pozisyon için ayrı bir embedding vektörü bulunur. Token embedding ve position embedding değerleri toplanarak Transformer bloklarına gönderilir.
+
+Self-attention mekanizmasının temelinde Query, Key ve Value matrisleri bulunur. Input representation farklı öğrenilebilir linear projection işlemlerinden geçirilerek bu üç matris oluşturulur. Query bir tokenın hangi bilgiyi aradığını, Key diğer tokenların hangi özelliklere sahip olduğunu ve Value taşınacak bilgiyi temsil eden matematiksel yapılar olarak düşünülebilir.
+
+Attention skorları Query ve Key matrislerinin çarpılmasıyla elde edilir. Sonuç belirli bir ölçekleme faktörüne bölünür. Ardından gerekli mask işlemleri uygulanır ve softmax fonksiyonu kullanılır. Böylece attention ağırlıkları elde edilir. Bu ağırlıklar Value matrisi ile çarpılarak attention çıktısı hesaplanır.
+
+Decoder-only Transformer modellerinde causal attention kullanılır. Causal mask sayesinde bir token kendisinden sonra gelen tokenları göremez. Bu özellik autoregressive language modeling için gereklidir. Model eğitim sırasında gelecekteki gerçek tokenlara erişebilseydi tahmin problemini doğru şekilde öğrenemezdi.
+
+Multi-head attention, attention işlemini birden fazla başlık üzerinde gerçekleştirir. Model dimension farklı headlere bölünür. Her head farklı ilişkileri öğrenme fırsatına sahip olur. Head çıktıları daha sonra birleştirilerek tekrar model dimension boyutuna dönüştürülür. Output projection katmanı farklı headlerden gelen bilgilerin birlikte işlenmesini sağlar.
+
+Attention katmanından sonra feed forward network bulunur. Bu ağ her token representation üzerinde ayrı şekilde çalışır. Basit bir feed forward network iki linear katman ve aralarında bir aktivasyon fonksiyonundan oluşabilir. İlk linear katman model dimension değerini daha büyük bir hidden dimension değerine çıkarır. İkinci linear katman representation değerini tekrar model dimension boyutuna indirir.
+
+Küçük bir GPT modelinde feed forward hidden dimension genellikle model dimension değerinin birkaç katı olarak seçilebilir. Örneğin model dimension altmış dört ise hidden dimension iki yüz elli altı olabilir. Bu durumda tensor önce altmış dört feature değerinden iki yüz elli altı feature değerine genişler ve ardından tekrar altmış dört feature değerine döner.
+
+GELU aktivasyon fonksiyonu Transformer tabanlı modellerde yaygın olarak kullanılır. Aktivasyon fonksiyonları sinir ağlarına doğrusal olmayan dönüşümler kazandırır. Eğer iki linear katman arasında herhangi bir doğrusal olmayan fonksiyon bulunmasaydı ardışık linear dönüşümler tek bir linear dönüşüme indirgenebilirdi.
+
+Residual connection derin sinir ağlarının önemli bileşenlerinden biridir. Bir alt katmanın çıktısı doğrudan eski representation ile toplanabilir. Böylece model yalnızca tamamen yeni bir representation üretmek yerine mevcut representation üzerinde gerekli değişikliği öğrenebilir. Residual bağlantılar gradient akışına da yardımcı olur.
+
+Layer normalization her tokenın feature değerlerini normalize etmek için kullanılabilir. Transformer modellerinde LayerNorm önemli bir bileşendir. Pre-Norm tasarımında attention veya feed forward katmanına girmeden önce LayerNorm uygulanır. Bu tasarım özellikle derin Transformer modellerinin eğitim kararlılığı açısından faydalıdır.
+
+Bir Transformer block causal multi-head attention, feed forward network, LayerNorm ve residual connection bileşenlerini bir araya getirir. Block giriş ve çıkış tensorlarının shape değerleri genellikle aynıdır. Bu özellik birden fazla Transformer block yapısının arka arkaya kolaylıkla bağlanmasını sağlar.
+
+Modelin derinliği kullanılan Transformer block sayısı ile artırılabilir. Her block kendi öğrenilebilir parametrelerine sahiptir. İlk block giriş representation üzerinde belirli ilişkileri öğrenirken sonraki blocklar daha önce işlenmiş representationları tekrar analiz eder. Derinlik arttıkça model kapasitesi artabilir ancak hesaplama maliyeti de yükselir.
+
+Transformer block dizisinin sonunda final LayerNorm uygulanabilir. Bu katman representation değerlerini language model head katmanına göndermeden önce normalize eder. LayerNorm tensorun batch veya sequence boyutunu değiştirmez. Model dimension aynı kalır.
+
+Language model head, Transformer tarafından oluşturulan hidden representation değerlerini vocabulary skorlarına dönüştürür. Model dimension C ve vocabulary büyüklüğü V olduğunda linear katman C boyutundan V boyutuna dönüşüm gerçekleştirir. Böylece sequence içerisindeki her pozisyon için vocabulary içerisindeki tüm tokenlara ait bir skor elde edilir.
+
+Language model head tarafından üretilen ham skorlara logits denir. Logit değerlerinin olasılık olması gerekmez. Negatif veya pozitif herhangi bir gerçek sayı olabilirler. Softmax fonksiyonu uygulandığında bu skorlar bir probability distribution biçimine dönüştürülebilir.
+
+Dil modeli eğitiminde her pozisyonda gerçek sonraki token bilinir. Modelin ürettiği logits ile gerçek target tokenlar karşılaştırılır. Cross entropy loss bu karşılaştırmayı gerçekleştirmek için yaygın şekilde kullanılır. Model doğru tokena yüksek skor verdiğinde loss azalırken yanlış tokenlara yüksek skor verdiğinde loss artabilir.
+
+PyTorch cross entropy fonksiyonuna genellikle ham logits doğrudan verilir. Eğitim kodunda logits üzerine önceden softmax uygulamak gerekli değildir. Cross entropy gerekli hesaplamaları sayısal olarak daha kararlı bir şekilde gerçekleştirir.
+
+Training loop modelin öğrenmesini sağlayan tekrar eden süreçtir. Önce eğitim verisinden bir batch alınır. Model forward pass gerçekleştirerek logits ve loss üretir. Ardından gradientler hesaplanır ve optimizer model parametrelerini günceller. Bu işlem birçok kez tekrar edilir.
+
+Optimizer zero_grad işlemi önceki gradient değerlerini temizlemek için kullanılır. Loss backward işlemi model parametrelerinin loss değerine etkisini hesaplar. Optimizer step işlemi hesaplanan gradientleri kullanarak model parametrelerini günceller. Bu üç işlem PyTorch eğitim döngülerinde sık görülür.
+
+AdamW Transformer modellerinin eğitiminde yaygın olarak kullanılan optimizerlardan biridir. Learning rate parametre güncellemelerinin büyüklüğünü etkileyen önemli bir hyperparameterdır. Çok yüksek learning rate eğitimin kararsız olmasına neden olabilirken çok düşük learning rate öğrenmenin oldukça yavaş gerçekleşmesine yol açabilir.
+
+Bir modelin eğitim loss değerinin zaman içerisindeki genel eğilimi takip edilmelidir. Her batch farklı örnekler içerdiği için loss değerinin her adımda azalması beklenmez. Bunun yerine uzun vadede düşüş eğilimi göstermesi modelin eğitim verisindeki ilişkileri öğrendiğine işaret edebilir.
+
+Yazılım geliştirme yalnızca çalışan kod yazmaktan ibaret değildir. Kodun okunabilir, test edilebilir ve sürdürülebilir olması önemlidir. Büyük projeler küçük modüllere ayrıldığında hataları bulmak ve yeni özellikler eklemek kolaylaşır. İyi isimlendirilmiş değişkenler kodun amacını daha açık hale getirir.
+
+Bir yapay zeka mühendisi matematik, programlama ve problem çözme becerilerini birlikte geliştirmelidir. Bir algoritmanın yalnızca nasıl kullanıldığını bilmek yerine neden çalıştığını anlamak yeni problemler karşısında daha güçlü çözümler geliştirmeyi sağlar.
+
+Bir modeli sıfırdan geliştirmek hazır kütüphaneleri kullanmaktan daha fazla zaman alabilir ancak mimarinin iç yapısını anlamak açısından oldukça öğreticidir. Attention mekanizmasını kendisi yazan bir geliştirici tensor shape dönüşümlerini, mask işlemlerini ve projection katmanlarını çok daha iyi kavrayabilir.
+
+Debug sürecinde tensor shape değerlerini takip etmek derin öğrenme projelerinde son derece önemlidir. Birçok hata yanlış dimension kullanılması nedeniyle ortaya çıkar. Batch size, sequence length, model dimension, number of heads ve vocabulary size değerlerinin ne ifade ettiğini bilmek hataların hızlı bulunmasına yardımcı olur.
+
+Bir tensorun shape değeri sekiz, otuz iki ve yüz yirmi sekiz ise bu değerler sırasıyla batch size, sequence length ve model dimension olarak yorumlanabilir. Multi-head attention içerisinde representation headlere bölündüğünde yeni bir head dimension ortaya çıkar. Model dimension head sayısına tam bölünebilmelidir.
+
+Attention matrisi sequence içerisindeki tokenların birbirleriyle olan ilişkilerini temsil eder. Sequence uzunluğu T olduğunda tek bir head için attention matrisi T çarpı T boyutundadır. Batch ve head boyutları da dahil edildiğinde vectorized multi-head attention matrisi batch, head, T ve T boyutlarına sahip olabilir.
+
+Feed forward network ise sequence uzunluğunu değiştirmez. Sadece son feature dimension üzerinde dönüşüm gerçekleştirir. Bu nedenle attention tokenlar arasında bilgi aktarırken feed forward katmanı her tokenın feature representation değerini dönüştürür.
+
+Bilimsel çalışma merak ile başlar. Bir araştırmacı önce bir soru belirler, ardından bu soruyu test edebilecek yöntemler geliştirir. Sonuçların beklenenden farklı çıkması başarısızlık anlamına gelmez. Bazen beklenmeyen sonuçlar yeni araştırma sorularının ortaya çıkmasını sağlar.
+
+Teknoloji sürekli değiştiği için yazılım alanında öğrenme süreci hiçbir zaman tamamen bitmez. Yeni araçlar ortaya çıkabilir, mevcut kütüphaneler değişebilir ve yeni araştırmalar eski yöntemlerden daha başarılı sonuçlar verebilir. Temel kavramları güçlü şekilde öğrenmek bu değişime uyum sağlamayı kolaylaştırır.
+
+Günlük çalışma düzeni öğrenme verimini etkileyebilir. Uzun süre boyunca kesintisiz çalışmak yerine belirli hedeflere ayrılmış çalışma oturumları daha sürdürülebilir olabilir. Bir konuyu okuyarak öğrenmenin yanında kod yazarak uygulamak ve hatalarla karşılaşmak bilginin kalıcı hale gelmesine yardımcı olur.
+
+Bir projeyi GitHub üzerinde yayınlamak geliştiricinin çalışmalarını düzenli şekilde göstermesine yardımcı olabilir. İyi hazırlanmış bir README dosyası projenin amacını, kurulum adımlarını, kullanılan teknolojileri ve örnek kullanım biçimini açıklamalıdır. Kaynak kodun anlaşılır klasörlere ayrılması projenin profesyonel görünmesini sağlar.
+
+Bir makine öğrenmesi projesinde deneylerin tekrar üretilebilir olması değerlidir. Hyperparameter değerlerinin kaydedilmesi, kullanılan dataset sürümünün belirtilmesi ve random seed değerlerinin kontrol edilmesi deneylerin karşılaştırılmasını kolaylaştırır.
+
+Küçük bir dil modeli büyük modern dil modelleri kadar güçlü olmayacaktır. Bununla birlikte küçük bir model üzerinde bütün sistemi sıfırdan geliştirmek Transformer mimarisini öğrenmek için oldukça yararlıdır. Aynı temel prensipler çok daha büyük modellerde de kullanılmaktadır.
+
+Bir dil modeli eğitim verisindeki istatistiksel örüntüleri öğrenmeye çalışır. Sık görülen karakter veya token dizileri zamanla model tarafından daha yüksek olasılıkla tahmin edilebilir. Dataset büyüdükçe model daha farklı dil yapılarını gözlemleme fırsatı bulur.
+
+Eğitim verisinin yalnızca miktarı değil kalitesi de önemlidir. Çok fazla tekrar içeren veya bozuk karakterlerden oluşan bir dataset modelin öğrenmesini olumsuz etkileyebilir. Veri hazırlama aşamasında encoding sorunları, gereksiz tekrarlar ve istenmeyen semboller kontrol edilmelidir.
+
+Türkçe metinlerde ç, ğ, ı, İ, ö, ş ve ü gibi karakterler bulunur. Dosyaları UTF-8 encoding ile açmak bu karakterlerin doğru biçimde işlenmesine yardımcı olur. Karakter tabanlı tokenizer kullanıldığında bu karakterlerin her biri vocabulary içerisinde ayrı token olarak bulunabilir.
+
+Model geliştirme sırasında önce küçük hyperparameter değerleriyle sistemin çalıştığını doğrulamak iyi bir yaklaşımdır. Küçük batch size, kısa block size, düşük model dimension ve az sayıda Transformer block kullanmak hataları daha hızlı tespit etmeyi sağlar. Kod doğru çalıştıktan sonra model kapasitesi artırılabilir.
+
+Başarılı bir mühendis karmaşık sistemleri küçük problemlere ayırmayı öğrenir. Önce dataset hazırlanır, sonra tokenizer oluşturulur, ardından embedding katmanları test edilir. Attention tek başına doğrulandıktan sonra multi-head yapı kurulabilir. Feed forward ağı ve Transformer block eklendikten sonra modelin tamamı oluşturulur.
+
+Her modül tek başına test edildiğinde büyük model içerisindeki hataları bulmak kolaylaşır. Örneğin attention sınıfına rastgele bir tensor verilerek input ve output shape değerlerinin beklendiği gibi olup olmadığı kontrol edilebilir. Aynı yöntem feed forward network ve Transformer block için de uygulanabilir.
+
+Derin öğrenme modellerini anlamanın en iyi yollarından biri tensorların sistem boyunca nasıl hareket ettiğini takip etmektir. Token kimlikleri embedding vektörlerine dönüşür, representation attention katmanından geçer, feed forward network tarafından işlenir ve sonunda vocabulary skorlarına dönüştürülür.
+
+Model eğitildikten sonra yeni metin üretmek için autoregressive generation kullanılabilir. Bir başlangıç sequence modele verilir ve model bir sonraki token için logits üretir. Seçilen token mevcut sequence sonuna eklenir ve yeni sequence tekrar modele verilir. Böylece metin token token büyür.
+
+Greedy decoding her adımda en yüksek skorlu tokenı seçer. Bu yöntem deterministik sonuçlar üretebilir ancak çeşitliliği düşük olabilir. Sampling yöntemlerinde probability distribution içerisinden rastgele seçim yapılabilir. Temperature, top-k ve top-p gibi teknikler generation davranışını kontrol etmek için kullanılabilir.
+
+Bir projeyi tamamlamak yalnızca sonuca ulaşmak değildir. Süreç boyunca yapılan hatalar, düzeltmeler ve alınan teknik kararlar da öğrenmenin önemli parçalarıdır. Bir modeli baştan sona kendi elleriyle geliştiren kişi, hazır bir modeli çağıran kişiye göre mimarinin iç mekanizmasını çok daha ayrıntılı görebilir.
+
+Programlama öğrenirken hata mesajlarından kaçınmak yerine onları okumayı öğrenmek gerekir. Bir traceback çoğu zaman hatanın hangi dosyada ve hangi satırda ortaya çıktığını gösterir. Shape mismatch, device mismatch, yanlış dosya yolu ve yanlış veri tipi derin öğrenme projelerinde sık karşılaşılan sorunlardır.
+
+İyi bir yapay zeka projesi önce doğru çalışan basit bir sürümle başlar. Daha sonra performans iyileştirmeleri, yeni özellikler ve optimizasyonlar eklenebilir. İlk aşamada gereksiz karmaşıklık oluşturmak debug sürecini zorlaştırabilir.
+
+Öğrenmenin amacı kodu ezberlemek değildir. Amaç bir süre sonra boş bir dosya açıldığında hangi sınıfların gerekli olduğunu, tensorların hangi shape değerlerinde hareket edeceğini ve her matematiksel işlemin neden yapıldığını açıklayarak sistemi yeniden kurabilmektir.
